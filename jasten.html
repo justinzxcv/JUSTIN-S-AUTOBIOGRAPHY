@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autobiography - Justin D. Lucagbo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #111, #000);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #intro {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      transition: opacity 0.8s ease;
+    }
+
+    #intro h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-shadow: 0 0 15px white;
+    }
+
+    #intro p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    #intro button {
+      background: white;
+      color: #000;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    #intro button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+    }
+
+    #content {
+      display: none;
+      opacity: 0;
+      width: 90%;
+      max-width: 1000px;
+      margin: 60px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      transition: opacity 0.8s ease;
+    }
+
+    /* Profile container like the reference */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 20px 30px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 15px;
+      border: 2px solid white;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      margin-right: 25px;
+    }
+
+    .profile-info h2 {
+      margin: 0;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    .profile-info p {
+      margin: 5px 0 0 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .glass-card {
+      background: rgba(30, 30, 30, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card h2, .glass-card h3 {
+      color: white;
+      border-left: 5px solid white;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    p, li {
+      line-height: 1.7;
+      color: #e5e5e5;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: #888;
+      margin: 30px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="intro">
+    <h1>Welcome to my Autobiography!</h1>
+    <p>Click enter to Proceed</p>
+    <button onclick="showContent()">Enter</button>
+  </section>
+
+  <section id="content">
+    <!-- Profile section (like reference) -->
+    <div class="profile-card">
+      <img src="jasten.jpg" alt="Justin D. Lucagbo">
+      <div class="profile-info">
+        <h2>Justin D. Lucagbo</h2>
+        <p>18 years old — Ylaya, Marigondon, Lapu-Lapu City</p>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h2>My Biography</h2>
+      <p>
+        Hello! You are now reading <b>Justin D. Lucagbo’s</b> background.  
+        He was born on <b>January 29, 2007</b> at <b>Lapu-Lapu City Hospital</b> and grew up in 
+        <b>Ylaya, Marigondon, Lapu-Lapu City</b>.  
+        His father passed away when he was in Grade 4, but he learned to stay strong and positive.  
+        He is an <b>athletic</b> person who enjoys <b>bike racing</b> and playing online games like <b>ML</b> and <b>CODM</b>.  
+        Music helps him focus and relax, and he always believes that kindness makes life better.
+      </p>
+    </div>
+
+    <div class="glass-card">
+      <h2>Educational Background</h2>
+      <ul>
+        <li><b>Elementary:</b> Marigondon Elementary School (2018–2019)</li>
+        <li><b>High School:</b> Marigondon National High School (2022–2023)</li>
+        <li><b>Senior High:</b> Benthel Asia School of Technology Inc. (2024–2025)</li>
+      </ul>
+    </div>
+
+    <div class="glass-card">
+      <h3>Contact Me</h3>
+      <p><b>Email:</b> justinlucagbo2@gmail.com</p>
+      <p><b>Facebook:</b> Justin Daño Lucagbo</p>
+      <p><b>Instagram:</b> justinnzxc_</p>
+      <p><b>TikTok:</b> @jastenbuang</p>
+      <p><b>Address:</b> Ylaya, Marigondon, Lapu-Lapu City</p>
+    </div>
+
+    <div class="glass-card">
+      <h3>Hobbies</h3>
+      <ul>
+        <li>Playing Online Games</li>
+        <li>Going Out to Cycle</li>
+        <li>Listening to Music</li>
+        <li>Eating</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 | Created by Justin Gwapooo
+  </footer>
+
+  <script>
+    function showContent() {
+      const intro = document.getElementById('intro');
+      const content = document.getElementById('content');
+
+      intro.style.opacity = '0';
+      setTimeout(() => {
+        intro.style.display = 'none';
+        content.style.display = 'flex';
+        setTimeout(() => content.style.opacity = '1', 100);
+      }, 800);
+    }
+  </script>
+
+</body>
+</html>
