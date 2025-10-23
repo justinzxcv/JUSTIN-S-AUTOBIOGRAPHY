@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: repeating-linear-gradient(
+        90deg,
+        #000 0px,
+        #000 3px,
+        #111 3px,
+        #111 10px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      color: black;
+      padding: 25px 30px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-size: 14px;
+      background-color: #f9f9f9;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #888;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background-color: black;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #444;
+    }
+
+    .success-message {
+      text-align: center;
+      font-size: 20px;
+      background-color: white;
+      color: black;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formContainer">
+    <h2>Student Registration</h2>
+    <form onsubmit="return handleSubmit(event)">
+      <label>Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Email Address:</label>
+      <input type="email" id="email" required>
+
+      <label>Birthday:</label>
+      <input type="date" id="birthday" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" required>
+
+      <label>Gender:</label>
+      <select id="gender" required>
+        <option value="" disabled selected>Select gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Prefer not to say</option>
+      </select>
+
+      <label>Course:</label>
+      <select id="course" onchange="updateMajors()" required>
+        <option value="" disabled selected>Select course</option>
+        <option value="COT">COT</option>
+        <option value="COED">COED</option>
+        <option value="COHTM">COHTM</option>
+      </select>
+
+      <label>Major:</label>
+      <select id="major" required>
+        <option value="" disabled selected>Select major</option>
+      </select>
+
+      <label>Password:</label>
+      <input type="password" id="password" required>
+
+      <label>Re-enter Password:</label>
+      <input type="password" id="repassword" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function updateMajors() {
+      const course = document.getElementById("course").value;
+      const major = document.getElementById("major");
+      major.innerHTML = '<option disabled selected>Select major</option>';
+
+      let majors = [];
+
+      if (course === "COT") {
+        majors = ["BIT - Computer Technology", "BIT - Electronics"];
+      } else if (course === "COED") {
+        majors = ["BEED", "Math", "Filipino", "Social Studies"];
+      } else if (course === "COHTM") {
+        majors = ["College of Tourism Management", "College of Hospitality"];
+      }
+
+      majors.forEach(m => {
+        const option = document.createElement("option");
+        option.textContent = m;
+        option.value = m;
+        major.appendChild(option);
+      });
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      const pass = document.getElementById("password").value;
+      const repass = document.getElementById("repassword").value;
+
+      if (pass !== repass) {
+        alert("Passwords do not match!");
+        return false;
+      }
+
+      // Show success message
+      document.getElementById("formContainer").innerHTML = `
+        <div class="success-message">
+          ✅️ Registration Successful! <br><br>
+          Thank you for registering, <b>${document.getElementById("name").value}</b>, Your information has been submitted successfully.
+        </div>
+      `;
+      return false;
+    }
+  </script>
+</body>
+</html>
+
+
+
